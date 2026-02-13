@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Heart</title>
+<style>
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:#ffd6e8;
+overflow:hidden;
+}
+
+/* center content */
+.center{
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+height:100vh;
+text-align:center;
+padding:20px;
+}
+
+button{
+padding:12px 25px;
+margin:10px;
+border:none;
+border-radius:25px;
+font-size:18px;
+background:#ff4da6;
+color:white;
+}
+
+h1,h2,p{color:#b3005e;}
+
+img{
+width:260px;
+border-radius:20px;
+box-shadow:0 0 15px hotpink;
+}
+
+.caption{
+margin-top:10px;
+font-size:20px;
+font-weight:bold;
+}
+
+/* BACKGROUND LOVE EMOJIS */
+.floating{
+position:fixed;
+bottom:-50px;
+font-size:30px;
+opacity:0.4;
+animation:floatUp linear infinite;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(0) rotate(0deg);}
+100%{transform:translateY(-120vh) rotate(360deg);}
+}
+
+/* BLAST */
+.blast{
+font-size:40px;
+animation:boom 0.6s infinite;
+}
+
+@keyframes boom{
+0%{transform:scale(1);}
+50%{transform:scale(1.4);}
+100%{transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<script>
+/* background hearts */
+const hearts=["💖","💕","💘","💗"];
+for(let i=0;i<25;i++){
+ let span=document.createElement("span");
+ span.className="floating";
+ span.innerText=hearts[Math.floor(Math.random()*hearts.length)];
+ span.style.left=Math.random()*100+"%";
+ span.style.animationDuration=(10+Math.random()*10)+"s";
+ document.body.appendChild(span);
+}
+</script>
+
+<div id="app" class="center"></div>
+
+<script>
+const app=document.getElementById("app");
+let userPhoto = localStorage.getItem("savedPhoto") || "";
+let picCaption = "it's uuu"; // nuvvu change chesukovachu
+
+function step1(){
+app.innerHTML=`
+<h1>Open my heart ❤️</h1>
+<button onclick="uploadOrShow()">Click</button>
+`;
+}
+
+function uploadOrShow(){
+if(userPhoto){
+ showPic();
+}else{
+ uploadPage();
+}
+}
+
+/* UPLOAD PAGE */
+function uploadPage(){
+app.innerHTML=`
+<h2>Upload your photo 💕</h2>
+<input type="file" accept="image/*" onchange="loadPhoto(event)">
+`;
+}
+
+function loadPhoto(e){
+const file=e.target.files[0];
+const reader=new FileReader();
+reader.onload=function(){
+ userPhoto=reader.result;
+ localStorage.setItem("savedPhoto", userPhoto);
+ showPic();
+}
+reader.readAsDataURL(file);
+}
+
+/* SHOW PIC WITH BLAST */
+function showPic(){
+app.innerHTML=`
+<img src="${userPhoto}">
+<div class="caption">${picCaption}</div>
+<div class="blast">💖💕💖💕💖💕</div>
+`;
+setTimeout(()=>{
+ app.innerHTML+=`<button onclick="loveQ()">Next</button>`;
+},5000);
+}
+
+/* LOVE QUESTION */
+function loveQ(){
+app.innerHTML=`
+<h2>Do you LOVE💕 me??</h2>
+<button onclick="datesPage()">Yes</button>
+<button onclick="noLove()">No</button>
+`;
+}
+
+function noLove(){
+app.innerHTML=`
+<h2>Kodithe kuii antav pandhi dhaana muskoni Yes medha click cheyu 😤</h2>
+<button onclick="datesPage()">Yes</button>
+`;
+}
+
+/* DATES PAGE */
+function datesPage(){
+app.innerHTML=`
+<h2>Do you remember🤔 these dates??</h2>
+<button onclick="showDate(1)">20-03-2024</button>
+<button onclick="showDate(2)">27-07-2024</button>
+<button onclick="showDate(3)">09-05-2024</button>
+<button onclick="showDate(4)">05-03-2025</button>
+<button onclick="showDate(5)">30-04-2025</button>
+<p>click on the buttons to know the importance of these days</p>
+<button onclick="special()">click here for next</button>
+`;
+}
+
+/* DATE CONTENT */
+function showDate(n){
+let text="";
+if(n==1) text=`Tholi parichayam 
+Mana journey ki idhe starting point, aa time lo apdu anukoledhu nee kosam intha chesta intha dhooram ostanu anii....`;
+
+if(n==2) text=`Ninnu first time chusina roju, 
+Naku remedials unnai clear cheyyali anna badha kanna ninu Eroju chustanu Anukunna santhosham ekkuva😂...`;
+
+if(n==3) text=`Neeku first time propose chesina roju,
+Actual gaa aa roju full confusion lo unna cheppala oddha anii...`;
+
+if(n==4) text=`Ee roju gurinchi matladukunte asalu adhi naa life lo oka roju kadhu, it's a big miracle for mee...`;
+
+if(n==5) text=`Ee day special ento naatho cheppu theliste😚😚`;
+
+app.innerHTML=`
+<p>${text}</p>
+<button onclick="datesPage()">⬅ Back</button>
+`;
+}
+
+/* SPECIAL */
+function special(){
+app.innerHTML=`
+<h1>Happy Valentine's day💝 Bujjuluuuu...</h1>
+<h2>Love uuuu🫶 sooo much</h2>
+`;
+setTimeout(()=>{
+app.innerHTML+=`<button onclick="finalMsg()">click here for next</button>`;
+},5000);
+}
+
+function finalMsg(){
+app.innerHTML=`
+<p>
+Nvu naatho unna ee okka year lone nen chaala chusesa🤭, 
+nee valla oche happiness, sadness, angryness, hungryness😁 edhaina kaani nvu naatho nzm gaa chaala baaundhe ee life..... 
+Naaku ilaa neetho ee happy life long kaavale don't leave me ne, 
+Nenu Neku promise chestunane first lo ela love chesano ippatiki alaane chestuna inka life long alaa ne love chestune untaane...
+Love you ne...💝
+</p>
+`;
+}
+
+step1();
+</script>
+</body>
+</html>
